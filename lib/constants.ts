@@ -376,7 +376,7 @@ export const experienceData: Experience[] = [
     website: "https://eloelo.ai",
     linkedin: "https://www.linkedin.com/company/eloeloai/",
     bullets: [
-      "I'm the architect and main backend developer, designing this distributed, event-driven AWS system end to end.",
+      "I'm the architect and main backend developer, designing a distributed, event-driven AWS system end to end.",
       "The backend runs on Go and Python AWS Lambda functions behind API Gateway, communicating asynchronously over SQS, with PostgreSQL for storage and AWS Bedrock for AI-generated match explanations — all provisioned as Terraform IaC.",
       "The frontend is a React + TypeScript app, and eloelo.ai helps people find the right co-founder, collaborator or mentor by matching on skills, personality (BFI-10), goals and commitment, revealing contact details only after a mutual match.",
     ],
