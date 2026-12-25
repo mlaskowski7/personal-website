@@ -1,44 +1,23 @@
-"use client";
+import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { about } from "@/lib/constants";
+import { MobileFiles } from "./MobileFiles";
+import { SearchButton } from "./SearchButton";
 
-import React from "react";
-import { Tab } from "@/lib/files";
-
-interface Props {
-  activeFile?: Tab;
-  onMenuClick: () => void;
-}
-
-const TitleBar = ({ activeFile, onMenuClick }: Props) => {
+export function TitleBar() {
   return (
-    <div className="flex h-9 shrink-0 items-center gap-3 border-b border-ed-border bg-ed-bg2 px-4 text-ed-muted">
-      <button
-        onClick={onMenuClick}
-        className="text-ed-muted hover:text-ed-fg md:hidden"
-        aria-label="Toggle explorer"
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.4" />
-        </svg>
-      </button>
-
-      <div className="flex-1 select-none truncate text-center text-[12px]">
-        <span className="text-ed-muted">mateusz-laskowski</span>
-        {activeFile && (
-          <>
-            <span className="mx-1.5 text-ed-border">/</span>
-            {activeFile.folder && (
-              <span className="text-ed-muted">{activeFile.folder}/</span>
-            )}
-            <span className="text-ed-fg">{activeFile.name}</span>
-          </>
-        )}
-        <span className="mx-1.5 text-ed-border max-sm:hidden">—</span>
-        <span className="text-ed-muted max-sm:hidden">~/portfolio</span>
+    <header className="sticky top-0 z-30 flex h-title items-center gap-2 border-b border-line bg-panel px-2 lg:grid lg:grid-cols-[1fr_minmax(0,28rem)_1fr] lg:pl-5">
+      <MobileFiles />
+      <Link href="/" className="mr-auto truncate font-bold hover:text-blue">
+        {about.name}
+      </Link>
+      <SearchButton />
+      <div className="flex items-center gap-1 lg:justify-self-end">
+        <Link href="/contact" className="hidden min-h-9 items-center rounded-md px-3 font-semibold text-blue hover:bg-raised lg:flex">
+          Contact
+        </Link>
+        <ThemeToggle />
       </div>
-
-      <div className="w-[54px] max-sm:hidden" />
-    </div>
+    </header>
   );
-};
-
-export default TitleBar;
+}

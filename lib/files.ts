@@ -1,171 +1,130 @@
-import { Project, projects } from "./constants";
+import { projects, type Project } from "./constants";
 
-export type PanelId =
-  | "readme"
-  | "stack"
-  | "projects-index"
-  | "project"
-  | "contact"
-  | "resume";
+export type Language =
+  | "Markdown"
+  | "JSON"
+  | "Git log"
+  | "PDF"
+  | "Rust"
+  | "Go"
+  | "Java"
+  | "Python"
+  | "C#"
+  | "C++"
+  | "TypeScript"
+  | "Terraform";
 
-export interface ExplorerFile {
-  id: string;
+export interface SiteFile {
+  path: string;
   name: string;
-  panel: PanelId;
-  lang: string;
-  ext: string;
-  color: string;
-  projectSlug?: string;
-  external?: string;
-  /** force a browser download instead of opening the external link in a new tab */
-  download?: boolean;
-  /** containing folder, shown in tabs/breadcrumbs to disambiguate same-named files */
-  folder?: string;
+  title: string;
+  language: Language;
+  icon: string;
 }
 
-export interface ExplorerFolder {
-  id: string;
-  name: string;
-  children: ExplorerFile[];
-}
+const PROJECT_LANGUAGES: { tech: string; extension: string; language: Language; icon: string }[] = [
+  { tech: "Rust", extension: "rs", language: "Rust", icon: "rust" },
+  { tech: "Go", extension: "go", language: "Go", icon: "go" },
+  { tech: "Java", extension: "java", language: "Java", icon: "java" },
+  { tech: "Python", extension: "py", language: "Python", icon: "python" },
+  { tech: "C#", extension: "cs", language: "C#", icon: "csharp" },
+  { tech: "C++", extension: "cpp", language: "C++", icon: "cplusplus" },
+  { tech: "React", extension: "tsx", language: "TypeScript", icon: "react" },
+  { tech: "Next.js", extension: "tsx", language: "TypeScript", icon: "react" },
+];
 
-export type ExplorerNode = ExplorerFile | ExplorerFolder;
+const FALLBACK_LANGUAGE = { extension: "ts", language: "TypeScript", icon: "typescript" } as const;
 
-/** A tab in the editor area — either an opened file or an inspected commit. */
-export interface Tab {
-  id: string;
-  name: string;
-  ext: string;
-  color: string;
-  lang: string;
-  kind: "file" | "commit";
-  panel?: PanelId;
-  projectSlug?: string;
-  commitId?: string;
-  external?: string;
-  folder?: string;
-}
-
-export const isFolder = (node: ExplorerNode): node is ExplorerFolder =>
-  Object.prototype.hasOwnProperty.call(node, "children");
-
-export const fileToTab = (f: ExplorerFile): Tab => ({
-  id: f.id,
-  name: f.name,
-  ext: f.ext,
-  color: f.color,
-  lang: f.lang,
-  kind: "file",
-  panel: f.panel,
-  projectSlug: f.projectSlug,
-  external: f.external,
-  folder: f.folder,
-});
-
-export const primaryExt = (
-  project: Project
-): { ext: string; color: string } => {
-  const names = project.techUsed.map((t) => t.name);
-  const has = (n: string) => names.includes(n);
-
-  if (has("Rust")) return { ext: "RS", color: "text-ed-orange" };
-  if (has("Go")) return { ext: "GO", color: "text-ed-cyan" };
-  if (has("Java")) return { ext: "JAVA", color: "text-ed-red" };
-  if (has("Python")) return { ext: "PY", color: "text-ed-yellow" };
-  if (has("C#") || has(".NET")) return { ext: "CS", color: "text-ed-green" };
-  if (has("C++")) return { ext: "CPP", color: "text-ed-blue" };
-  if (has("Next.js") || has("React"))
-    return { ext: "TSX", color: "text-ed-cyan" };
-  if (has("TypeScript")) return { ext: "TS", color: "text-ed-blue" };
-  if (has("JavaScript")) return { ext: "JS", color: "text-ed-yellow" };
-  return { ext: "TXT", color: "text-ed-muted" };
-};
-
-/** display order for grouping/sorting projects by primary language */
-export const EXT_ORDER = ["RS", "GO", "JAVA", "PY", "CS", "TSX", "TS", "JS", "CPP", "TXT"];
-
-// order follows `projects` in lib/constants.ts (most important first),
-// not grouped/sorted by language
-export const projectFiles: ExplorerFile[] = projects.map((project) => {
-  const { ext, color } = primaryExt(project);
+const toProjectFile = (project: Project): SiteFile => {
+  const { extension, language, icon } =
+    PROJECT_LANGUAGES.find(({ tech }) => project.techUsed.some(({ name }) => name === tech)) ??
+    FALLBACK_LANGUAGE;
   return {
-    id: `project-${project.slug}`,
-    name: `${project.slug}.${ext.toLowerCase()}`,
-    panel: "project" as const,
-    lang: ext,
-    ext,
-    color,
-    projectSlug: project.slug,
+    path: `/projects/${project.slug}`,
+    name: `${project.slug}.${extension}`,
+    title: project.title,
+    language,
+    icon,
   };
-});
+};
 
-export const rootFiles: ExplorerFile[] = [
-  {
-    id: "readme",
-    name: "README.md",
-    panel: "readme",
-    lang: "Markdown",
-    ext: "MD",
-    color: "text-ed-blue",
-  },
-  {
-    id: "stack",
-    name: "tech-stack.json",
-    panel: "stack",
-    lang: "JSON",
-    ext: "JSON",
-    color: "text-ed-yellow",
-  },
-  {
-    id: "contact",
-    name: "contact.json",
-    panel: "contact",
-    lang: "JSON",
-    ext: "JSON",
-    color: "text-ed-green",
-  },
-  {
-    id: "resume",
-    name: "resume.pdf",
-    panel: "resume",
-    lang: "PDF",
-    ext: "PDF",
-    color: "text-ed-red",
-  },
-];
-
-export const projectsReadme: ExplorerFile = {
-  id: "projects-readme",
+export const readmeFile: SiteFile = {
+  path: "/",
   name: "README.md",
-  panel: "projects-index",
-  lang: "Markdown",
-  ext: "MD",
-  color: "text-ed-blue",
-  folder: "personal-projects",
+  title: "Home",
+  language: "Markdown",
+  icon: "markdown",
 };
 
-export const projectsFolder: ExplorerFolder = {
-  id: "projects-folder",
+export const experienceFile: SiteFile = {
+  path: "/experience",
+  name: "experience.log",
+  title: "Experience",
+  language: "Git log",
+  icon: "git",
+};
+
+export const skillsFile: SiteFile = {
+  path: "/skills",
+  name: "tech-stack.json",
+  title: "Skills",
+  language: "JSON",
+  icon: "json",
+};
+
+export const projectsFile: SiteFile = {
+  path: "/projects",
   name: "personal-projects",
-  children: [projectsReadme, ...projectFiles],
+  title: "Projects",
+  language: "Markdown",
+  icon: "markdown",
 };
 
-export const explorerTree: ExplorerNode[] = [
-  rootFiles[0],
-  rootFiles[1],
-  projectsFolder,
-  rootFiles[2],
-  rootFiles[3],
-];
+export const certificatesFile: SiteFile = {
+  path: "/certificates",
+  name: "certificates.json",
+  title: "Certificates",
+  language: "JSON",
+  icon: "json",
+};
 
-export const allFiles: ExplorerFile[] = [
-  ...rootFiles,
-  projectsReadme,
+export const contactFile: SiteFile = {
+  path: "/contact",
+  name: "contact.json",
+  title: "Contact",
+  language: "JSON",
+  icon: "json",
+};
+
+export const resumeFile: SiteFile = {
+  path: "/resume",
+  name: "resume.pdf",
+  title: "Resume",
+  language: "PDF",
+  icon: "filetype-pdf",
+};
+
+export const typingTestFile: SiteFile = {
+  path: "/typing-test",
+  name: "typing_test.go",
+  title: "Typing test",
+  language: "Go",
+  icon: "go",
+};
+
+export const projectFiles: SiteFile[] = projects.map(toProjectFile);
+
+export const siteFiles: SiteFile[] = [
+  readmeFile,
+  experienceFile,
+  skillsFile,
+  projectsFile,
   ...projectFiles,
+  certificatesFile,
+  contactFile,
+  resumeFile,
+  typingTestFile,
 ];
 
-export const findFile = (id: string): ExplorerFile | undefined =>
-  allFiles.find((f) => f.id === id);
-
-export const fileForProject = (slug: string): ExplorerFile | undefined =>
-  projectFiles.find((f) => f.projectSlug === slug);
+export const findFile = (path: string): SiteFile | undefined =>
+  siteFiles.find((file) => file.path === path);

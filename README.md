@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Personal website
 
-## Getting Started
+Mateusz Laskowski's portfolio, built as a code explorer. Live at [mlaskowski7-personal-website.vercel.app](https://mlaskowski7-personal-website.vercel.app).
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node.js 24 is required, because Vercel builds with it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Path | What it holds |
+| --- | --- |
+| `lib/constants.ts` | All content: jobs, projects, certificates, contact details |
+| `lib/files.ts` | The file tree, and which page each file opens |
+| `lib/source.ts` | The code shown in the Source view of each file |
+| `lib/snippets.ts` | The code used by the typing test |
+| `components/editor` | The explorer: tabs, side panel, search, status bar |
+| `components/scene` | The three.js ship and code planet |
+| `design/DESIGN.md` | Design decisions |
 
-## Learn More
+## Update the content
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Edit `lib/constants.ts`. The home page, the git graph, the skill references, search, the Source views and the sitemap follow from it. In the git tree, anything with a start and an end is a pull request, and a single event is a commit. A job with `current: true` stays open.

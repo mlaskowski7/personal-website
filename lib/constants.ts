@@ -1,13 +1,9 @@
-import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { slugify } from "./slug";
 
 export interface Social {
   name: string;
   link: string;
   username: string;
-  icon?: IconProp;
 }
 
 type techCategory =
@@ -34,7 +30,6 @@ export interface Project {
   prodLink?: string;
   videoUrl?: string;
   year: string;
-  featured?: boolean;
   techUsed: Tech[];
 }
 
@@ -43,7 +38,10 @@ export interface Experience {
   company_name: string;
   icon: string;
   date: string;
-  sortDate: string;
+  /** "YYYY-MM" */
+  startDate: string;
+  /** "YYYY-MM"; leave out for a current role */
+  endDate?: string;
   current?: boolean;
   location?: string;
   website?: string;
@@ -55,9 +53,11 @@ export interface Experience {
 export interface Education {
   degree: string;
   school: string;
+  shortName: string;
   icon: string;
   date: string;
-  sortDate: string;
+  startDate: string;
+  endDate: string;
   detail?: string;
   techRelated?: Tech[];
 }
@@ -67,6 +67,10 @@ export interface Certification {
   issuer: string;
   icon: string;
   year: string;
+  /** for a program that ran over several months */
+  period?: { label: string; date: string; startDate: string; endDate: string };
+  /** skills from the stack list that this certificate backs up */
+  backs?: string[];
   /** official description, from the issuer's certification page */
   description: string;
   /** skills measured, from the issuer's official exam guide */
@@ -116,7 +120,9 @@ export const technologies: Tech[] = [
 
   // devops
   { name: "Docker", icon: `${I}docker.svg`, category: "devops" },
+  { name: "Kubernetes", icon: `${I}kubernetes.svg`, category: "devops" },
   { name: "Terraform", icon: `${I}terraform.svg`, category: "devops" },
+  { name: "Jenkins", icon: `${I}jenkins.svg`, category: "devops" },
   { name: "GitHub Actions", icon: `${I}github.svg`, category: "devops" },
   { name: "GitLab CI", icon: `${I}gitlab.svg`, category: "devops" },
 ];
@@ -141,7 +147,7 @@ const EXTRA_ICONS: Record<string, string> = {
   NumPy: `${I}numpy.svg`,
   "Scikit-learn": `${I}scikitlearn.svg`,
   OpenCV: `${I}opencv.svg`,
-  // AWS Lambda / API Gateway / SQS / S3 reuse the generic AWS logo — none
+  // AWS Lambda / API Gateway / SQS / S3 reuse the generic AWS logo, because none
   // of these render as standalone badges yet (job diffs only use tech names
   // as highlight keywords), so a dedicated per-service icon isn't worth it
   // except where already fetched below
@@ -175,11 +181,11 @@ const tech = (name: string): Tech =>
 const pick = (...names: string[]): Tech[] => names.map(tech);
 
 export const categoryLabels: Record<techCategory, string> = {
-  backend: "backend",
-  frontend: "frontend",
-  databases: "databases",
-  cloud: "cloud",
-  devops: "devops",
+  backend: "Backend",
+  frontend: "Frontend",
+  databases: "Databases",
+  cloud: "Cloud",
+  devops: "DevOps",
 };
 
 /* ------------------------------------------------------------------ */
@@ -195,7 +201,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "",
     repoLink: "https://github.com/JakubGralinski/AllegroLike",
     year: "2025",
-    featured: true,
     techUsed: pick("Java", "Spring", "React", "TypeScript", "MySQL", "Docker", "Redux"),
   },
   {
@@ -206,7 +211,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "/titansGame.png",
     repoLink: "https://github.com/mlaskowski7/titansGame",
     year: "2024",
-    featured: true,
     techUsed: pick("Rust", "TypeScript", "SvelteKit", "MySQL"),
   },
   {
@@ -217,7 +221,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "",
     repoLink: "https://github.com/mlaskowski7/lol-soloq-assistant",
     year: "2026",
-    featured: true,
     techUsed: pick(".NET", "C#", "SQL Server", "React", "TypeScript", "Tailwind CSS"),
   },
   {
@@ -260,7 +263,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "",
     repoLink: "https://github.com/mlaskowski7/ml_algorithms",
     year: "2025",
-    featured: true,
     techUsed: pick("Go"),
   },
   {
@@ -272,7 +274,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     repoLink: "https://github.com/mlaskowski7/stackoverflowClone",
     prodLink: "https://stackoverflow-clone-gold.vercel.app/",
     year: "2024",
-    featured: true,
     techUsed: pick("TypeScript", "Next.js", "Tailwind CSS", "MongoDB"),
   },
   {
@@ -283,7 +284,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "/betting.png",
     repoLink: "https://github.com/mlaskowski7/bettingService",
     year: "2024",
-    featured: true,
     techUsed: pick("TypeScript", "React", "Node.js", "Express", "PostgreSQL"),
   },
   {
@@ -294,7 +294,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "/quiz.png",
     repoLink: "https://github.com/mlaskowski7/quiz",
     year: "2024",
-    featured: true,
     techUsed: pick("Java", "Spring", "React", "PostgreSQL"),
   },
   {
@@ -315,7 +314,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "/friends.png",
     repoLink: "https://github.com/mlaskowski7/friends",
     year: "2023",
-    featured: true,
     techUsed: pick("Python", "Django", "JavaScript"),
   },
   {
@@ -326,7 +324,6 @@ const projectSeed: Omit<Project, "slug">[] = [
     imagePath: "/chat-app.png",
     repoLink: "https://github.com/mlaskowski7/chat-app",
     year: "2024",
-    featured: true,
     techUsed: pick("Rust", "TypeScript", "Next.js"),
   },
   {
@@ -356,8 +353,6 @@ export const projects: Project[] = projectSeed.map((p) => ({
   slug: slugify(p.title),
 }));
 
-export const featuredProjects = projects.filter((p) => p.featured);
-
 export const findProject = (slug: string) =>
   projects.find((p) => p.slug === slug);
 
@@ -367,17 +362,32 @@ export const findProject = (slug: string) =>
 
 export const experienceData: Experience[] = [
   {
+    title: "Software Engineer",
+    company_name: "Snowflake",
+    icon: "/icons/snowflake.svg",
+    date: "Sep 2026 to now",
+    startDate: "2026-09",
+    current: true,
+    location: "Warsaw, Poland",
+    website: "https://www.snowflake.com",
+    bullets: [
+      "I'm on the Platform Services team, working mostly as an infrastructure engineer.",
+      "I work with Jenkins infrastructure, Kubernetes and AWS.",
+    ],
+    techRelated: pick("Jenkins", "Kubernetes", "AWS"),
+  },
+  {
     title: "Co-Founder",
     company_name: "eloelo.ai",
     icon: "/icons/eloelo.svg",
-    date: "Aug 2026 - Present",
-    sortDate: "2026-08",
+    date: "Aug 2026 to now",
+    startDate: "2026-08",
     current: true,
     website: "https://eloelo.ai",
     linkedin: "https://www.linkedin.com/company/eloeloai/",
     bullets: [
       "I'm the architect and main backend developer, designing a distributed, event-driven AWS system end to end.",
-      "The backend runs on Go and Python AWS Lambda functions behind API Gateway, communicating asynchronously over SQS, with PostgreSQL for storage and AWS Bedrock for AI-generated match explanations — all provisioned as Terraform IaC.",
+      "The backend runs on Go and Python AWS Lambda functions behind API Gateway, communicating asynchronously over SQS, with PostgreSQL for storage and AWS Bedrock for AI-generated match explanations. All of it is provisioned with Terraform.",
       "The frontend is a React + TypeScript app, and eloelo.ai helps people find the right co-founder, collaborator or mentor by matching on skills, personality (BFI-10), goals and commitment, revealing contact details only after a mutual match.",
     ],
     techRelated: pick(
@@ -398,8 +408,8 @@ export const experienceData: Experience[] = [
     title: "Software Engineer",
     company_name: "Startup Founders Stars",
     icon: "/icons/startupfoundersstars.jpeg",
-    date: "Jan 2026 - Present",
-    sortDate: "2026-01",
+    date: "Jan 2026 to now",
+    startDate: "2026-01",
     current: true,
     location: "Warsaw, Poland",
     website: "https://www.startupstars.pl/",
@@ -422,8 +432,9 @@ export const experienceData: Experience[] = [
     title: "Junior Software Engineer",
     company_name: "EPAM Systems",
     icon: "/icons/epam.png",
-    date: "Jun 2025 - Sep 2026",
-    sortDate: "2025-06",
+    date: "Jun 2025 to Sep 2026",
+    startDate: "2025-06",
+    endDate: "2026-09",
     location: "Warsaw, Poland",
     bullets: [
       "I worked on backend services in C# / .NET on a cloud-native, event-driven AWS platform.",
@@ -455,8 +466,9 @@ export const experienceData: Experience[] = [
     title: "Software Engineer Intern",
     company_name: "Grid Dynamics",
     icon: "/icons/griddynamics.png",
-    date: "Nov 2024 - May 2025",
-    sortDate: "2024-11",
+    date: "Nov 2024 to May 2025",
+    startDate: "2024-11",
+    endDate: "2025-05",
     location: "Warsaw, Poland",
     bullets: [
       "I joined a Java internship, working within a team of interns on a microservices architecture project.",
@@ -484,13 +496,14 @@ export const experienceData: Experience[] = [
     title: "Junior Software Engineer",
     company_name: "Atinea",
     icon: "/icons/atinea.png",
-    date: "Feb 2024 - Nov 2024",
-    sortDate: "2024-02",
+    date: "Feb 2024 to Nov 2024",
+    startDate: "2024-02",
+    endDate: "2024-11",
     location: "Warsaw, Poland",
     bullets: [
       "I worked across three projects spanning backend, desktop and frontend.",
       "I worked on a web app with Java 8, Spring and JSP.",
-      "I worked on a facility-management system in C# / .NET with WCF — down to serial communication and debugging ASM.",
+      "I worked on a facility-management system in C# / .NET with WCF, down to serial communication and debugging ASM.",
       "I worked on a web client with TypeScript, React, Redux and Sass.",
     ],
     techRelated: pick(
@@ -518,9 +531,11 @@ export const educationData: Education[] = [
   {
     degree: "Bachelor of Engineering, Computer Science",
     school: "Polish-Japanese Academy of Information Technology",
+    shortName: "PJATK",
     icon: "/icons/pjatk.png",
-    date: "Oct 2023 - Feb 2027 (expected)",
-    sortDate: "2023-10",
+    date: "Oct 2023 to Feb 2027 (expected)",
+    startDate: "2023-10",
+    endDate: "2027-02",
     detail: "Specialization: Data Science & Intelligent Systems",
     techRelated: pick(
       "Java",
@@ -545,6 +560,7 @@ export const educationData: Education[] = [
 export const certifications: Certification[] = [
   {
     name: "AWS Certified Developer – Associate",
+    backs: ["AWS"],
     issuer: "Amazon Web Services",
     icon: "/icons/cert-aws.svg",
     year: "2025",
@@ -561,6 +577,7 @@ export const certifications: Certification[] = [
   },
   {
     name: "AWS Certified AI Practitioner",
+    backs: ["AWS"],
     issuer: "Amazon Web Services",
     icon: "/icons/cert-aws.svg",
     year: "2025",
@@ -577,11 +594,12 @@ export const certifications: Certification[] = [
   },
   {
     name: "HashiCorp Certified: Terraform Associate",
+    backs: ["Terraform"],
     issuer: "HashiCorp",
     icon: "/icons/cert-terraform.svg",
     year: "2025",
     description:
-      "Validates foundational Terraform knowledge and skills — infrastructure as code, the core workflow, state management, modules, and HCP Terraform.",
+      "Validates foundational Terraform knowledge and skills: infrastructure as code, the core workflow, state management, modules, and HCP Terraform.",
     skills: [
       "Infrastructure as Code",
       "Terraform Workflow",
@@ -603,11 +621,12 @@ export const certifications: Certification[] = [
   },
   {
     name: "Associate Cloud Engineer",
+    backs: ["Google Cloud"],
     issuer: "Google Cloud Platform",
     icon: "/icons/cert-gcp.svg",
     year: "2024",
     description:
-      "Validates the ability to deploy, monitor, and maintain projects on Google Cloud — setting up cloud environments, planning solutions, and configuring access and security.",
+      "Validates the ability to deploy, monitor, and maintain projects on Google Cloud, including setting up cloud environments, planning solutions, and configuring access and security.",
     skills: [
       "Cloud Solution Setup",
       "Deployment & Scaling",
@@ -618,6 +637,7 @@ export const certifications: Certification[] = [
   },
   {
     name: "Cloud Digital Leader",
+    backs: ["Google Cloud"],
     issuer: "Google Cloud Platform",
     icon: "/icons/cert-gcp.svg",
     year: "2024",
@@ -634,9 +654,11 @@ export const certifications: Certification[] = [
   },
   {
     name: ".NET Development Program",
+    backs: ["C#", ".NET", "SQL Server"],
     issuer: "EPAM Systems",
     icon: "/icons/epam.png",
     year: "2024",
+    period: { label: ".NET Development Program", date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
     description:
       "EPAM's internal .NET training program (Jun–Oct 2024) covering ASP.NET Web API, Microsoft SQL, Entity Framework, and building N-layer applications.",
     skills: ["ASP.NET Web API", "Microsoft SQL", "Entity Framework", "N-layer Architecture"],
@@ -675,14 +697,18 @@ export const certifications: Certification[] = [
 /* ------------------------------------------------------------------ */
 
 export const about = {
-  headline: "Software Engineer",
+  name: "Mateusz Laskowski",
+  role: "Software Engineer",
+  company: "Snowflake",
   location: "Warsaw, Poland",
-  // compact, first-person — panels below carry the detail
-  summary:
-    "I'm a backend-focused software engineer with 2+ years of experience, currently at Snowflake and a startup on the side. I'm Associate-certified in both AWS and Google Cloud, comfortable with Docker and Terraform, and increasingly into AI/ML. I like understanding systems end to end, so I keep one foot in frontend and DevOps too. I try to stay tech-stack agnostic — I enjoy picking up new languages and tools and would rather choose the right one for the job than default to a favorite. Outside work I code in Go, tinker with ML, and I played water polo professionally for ~10 years.",
+  headline: "I'm a backend and infrastructure engineer. Currently I work at Snowflake, and I co\u2011founded eloelo.ai.",
+  approach:
+    "I like understanding systems end to end, so I keep one foot in frontend and DevOps too. I enjoy picking up new languages and would rather choose the right one for the job than default to a favorite.",
+  outsideWork:
+    "I played water polo professionally for about 10 years. These days I write Go and tinker with machine learning in my free time.",
   spokenLanguages: [
-    { name: "Polish", level: "Native" },
-    { name: "English", level: "C1 (Cambridge CAE)" },
+    { name: "Polish", level: "native" },
+    { name: "English", level: "C1, Cambridge CAE" },
   ],
 };
 
@@ -692,6 +718,8 @@ export interface Activity {
   description: string;
   date: string;
   sortDate: string;
+  /** "YYYY-MM"; leave out for a single event */
+  endDate?: string;
   icon?: string;
   repoLink?: string;
   techUsed?: Tech[];
@@ -702,9 +730,10 @@ export const activities: Activity[] = [
     title: "Machine Learning Collective",
     context: "PJATK",
     description:
-      "Member of a student org focused on machine learning — sharing experience, learning together, and building projects, including a RAG chat app over university study materials.",
-    date: "Apr 2025 - Jun 2026",
+      "Member of a student org focused on machine learning. We built projects together, including a RAG chat app over university study materials.",
+    date: "Apr 2025 to Jun 2026",
     sortDate: "2025-04",
+    endDate: "2026-06",
     icon: "/icons/mlcollective.jpeg",
     techUsed: pick("Python", "FastAPI", "LangChain"),
   },
@@ -712,7 +741,7 @@ export const activities: Activity[] = [
     title: "GS Warsaw Hackathon",
     context: "Goldman Sachs",
     description:
-      "Took 2nd place building HackModelHub — a full-stack platform for hosting data-modeling competitions, with challenge submissions, team collaboration and real-time leaderboards, backed by an automated Python evaluation engine.",
+      "Took 2nd place building HackModelHub, a full-stack platform for hosting data-modeling competitions, with challenge submissions, team collaboration and real-time leaderboards, backed by an automated Python evaluation engine.",
     date: "Nov 2025",
     sortDate: "2025-11",
     icon: "/icons/goldmansachs.svg",
@@ -750,18 +779,19 @@ export const socials: Social[] = [
     name: "GitHub",
     link: "https://github.com/mlaskowski7",
     username: "mlaskowski7",
-    icon: faGithub,
   },
   {
     name: "LinkedIn",
     link: "https://www.linkedin.com/in/mateusz-laskowski-42472a269/",
     username: "mateusz-laskowski",
-    icon: faLinkedin,
   },
   {
     name: "Email",
     link: "mailto:mtlaskowski7@gmail.com",
     username: "mtlaskowski7@gmail.com",
-    icon: faEnvelope,
   },
 ];
+
+export const emailAddress = "mtlaskowski7@gmail.com";
+export const resumePath = "/MateuszLaskowskiResume.pdf";
+export const siteUrl = "https://mlaskowski7-personal-website.vercel.app";

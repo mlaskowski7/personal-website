@@ -3,112 +3,210 @@
 @tailwind utilities;
 
 :root {
-  /* Light "editor" theme — clean, paper-ish, high contrast syntax colors */
-  --ed-bg: 250 250 252;
-  --ed-bg2: 240 241 245;
-  --ed-bg3: 230 232 240;
-  --ed-border: 216 219 227;
-  --ed-fg: 30 33 41;
-  --ed-muted: 122 128 140;
-  --ed-blue: 37 99 235;
-  --ed-purple: 130 80 223;
-  --ed-green: 26 127 55;
-  --ed-orange: 179 89 0;
-  --ed-red: 207 34 44;
-  --ed-yellow: 154 103 0;
-  --ed-cyan: 8 111 143;
+  color-scheme: light;
+  --bg: 250 250 252;
+  --bg2: 240 241 245;
+  --bg3: 226 229 239;
+  --border: 212 215 225;
+  --control: 122 128 145;
+  --fg: 30 33 41;
+  --muted: 84 90 106;
+  --blue: 32 86 214;
+  --purple: 118 66 208;
+  --green: 20 108 46;
+  --orange: 154 74 0;
+  --red: 190 28 40;
+  --yellow: 132 86 0;
+  --cyan: 6 98 126;
+  --action: 37 99 235;
+  --on-action: 255 255 255;
+  --status: 37 99 235;
+  --on-status: 255 255 255;
+  --backdrop: 10 11 18;
 }
 
-html.dark {
-  /* Dark "editor" theme — Tokyo-Night inspired */
-  --ed-bg: 26 27 38;
-  --ed-bg2: 22 22 30;
-  --ed-bg3: 31 35 53;
-  --ed-border: 41 46 66;
-  --ed-fg: 192 202 245;
-  --ed-muted: 100 109 152;
-  --ed-blue: 122 162 247;
-  --ed-purple: 187 154 247;
-  --ed-green: 158 206 106;
-  --ed-orange: 255 158 100;
-  --ed-red: 247 118 142;
-  --ed-yellow: 224 175 104;
-  --ed-cyan: 125 207 255;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 26 27 38;
+  --bg2: 22 22 30;
+  --bg3: 36 40 59;
+  --border: 47 52 76;
+  --control: 103 112 156;
+  --fg: 203 212 247;
+  --muted: 146 154 196;
+  --blue: 122 162 247;
+  --purple: 187 154 247;
+  --green: 158 206 106;
+  --orange: 255 158 100;
+  --red: 247 118 142;
+  --yellow: 224 175 104;
+  --cyan: 125 207 255;
+  --action: 122 162 247;
+  --on-action: 22 22 30;
+  --status: 31 35 53;
+  --on-status: 203 212 247;
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(var(--ed-border)) transparent;
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scrollbar-color: rgb(var(--control)) transparent;
+    scroll-padding-top: 9.5rem;
+  }
 
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--ed-border));
-  border-radius: 999px;
-  border: 2px solid rgb(var(--ed-bg));
-}
-*::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(var(--ed-muted));
-}
+  body {
+    @apply bg-editor font-mono text-[0.9375rem] leading-7 text-ink antialiased;
+    overflow-x: clip;
+  }
 
-html,
-body {
-  background-color: rgb(var(--ed-bg));
-  color: rgb(var(--ed-fg));
-  height: 100%;
-}
+  ::selection {
+    background-color: rgb(var(--blue) / 0.3);
+  }
 
-::selection {
-  background-color: rgb(var(--ed-blue) / 0.35);
-  color: rgb(var(--ed-fg));
-}
+  :focus-visible {
+    outline: 2px solid rgb(var(--blue));
+    outline-offset: 2px;
+  }
 
-body {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-@layer utilities {
-  .text-balance {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(var(--ed-border) / 0.35) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--ed-border) / 0.35) 1px, transparent 1px);
-    background-size: 32px 32px;
+}
+
+@layer components {
+  .skip-link {
+    @apply fixed left-2 top-2 z-50 -translate-y-20 bg-action px-4 py-2 text-on-action focus:translate-y-0;
   }
 
-  .glow-text {
-    text-shadow: 0 0 20px rgb(var(--ed-blue) / 0.35);
+  .page {
+    @apply relative mx-auto w-full max-w-[64rem] px-5 pb-28 pt-7 sm:pl-20 sm:pr-8 lg:pb-14;
   }
 
-  .code-lines {
-    counter-reset: line;
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 font-semibold;
+    transition:
+      background-color 140ms ease-out,
+      transform 120ms ease-out;
   }
 
-  .code-line {
-    counter-increment: line;
-    position: relative;
-    padding-left: 3.25rem;
+  .button:active {
+    transform: scale(0.98);
   }
 
-  .code-line::before {
-    content: counter(line);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 2.5rem;
-    text-align: right;
-    color: rgb(var(--ed-muted));
-    font-size: 0.75rem;
-    line-height: inherit;
-    user-select: none;
+  .button-primary {
+    @apply bg-action text-on-action hover:bg-action/90;
+  }
+
+  .button-secondary {
+    @apply border border-control bg-editor hover:bg-raised;
+  }
+
+  .text-action {
+    @apply text-blue underline decoration-blue/40 underline-offset-4 hover:decoration-blue;
+  }
+
+  .rows > li {
+    @apply relative pb-7;
+  }
+
+  .rows > li::before {
+    @apply absolute inset-x-0 bottom-3.5 border-b border-line;
+    content: "";
+  }
+
+  .heading {
+    @apply text-2xl font-bold leading-10 sm:text-[2rem] sm:leading-[3.5rem];
+  }
+
+  .subheading {
+    @apply text-lg font-bold leading-7;
+  }
+
+  .heading::before,
+  .subheading::before {
+    @apply mr-3 text-muted;
+    font-weight: 400;
+    content: "#" / "";
+  }
+
+  .subheading::before {
+    content: "##" / "";
+  }
+
+  .icon-button {
+    @apply grid size-11 shrink-0 place-items-center rounded-md text-muted hover:bg-raised hover:text-ink;
+  }
+
+  .palette {
+    @apply m-0 mx-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-lg border border-control bg-panel p-0 text-ink shadow-2xl;
+  }
+
+  .palette::backdrop {
+    background-color: rgb(var(--backdrop) / 0.5);
+  }
+
+  .drawer {
+    @apply m-0 ml-auto h-dvh max-h-none w-[min(20rem,calc(100vw-3rem))] max-w-none border-l border-line bg-panel p-0 text-ink;
+  }
+
+  .drawer::backdrop {
+    background-color: rgb(var(--backdrop) / 0.5);
+  }
+
+  .drawer[open],
+  .palette[open] {
+    animation: appear 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .drawer[open] {
+    --from: translateX(1.5rem);
+  }
+
+  .palette[open] {
+    --from: translateY(-0.5rem);
+  }
+
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  .scene-fade {
+    background: linear-gradient(90deg, rgb(var(--bg)) 58%, rgb(var(--bg) / 0) 76%);
+  }
+
+  .skill-line[data-linked] {
+    background-color: rgb(var(--blue) / 0.12);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
