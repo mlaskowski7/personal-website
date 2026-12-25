@@ -41,14 +41,16 @@ function FileRow({ file, isNested = false }: { file: SiteFile; isNested?: boolea
 }
 
 function ProjectsFolder() {
-  const [isOpen, setIsOpen] = useState(true);
-  const isActive = usePathname() === projectsFile.path;
+  const pathname = usePathname();
+  const [chosenOpen, setChosenOpen] = useState<boolean>();
+  const isOpen = chosenOpen ?? projectFiles.some(({ path }) => path === pathname);
+  const isActive = pathname === projectsFile.path;
   return (
     <li>
       <div className={`flex ${isActive ? "bg-raised shadow-[inset_2px_0_rgb(var(--blue))]" : "hover:bg-raised/60"}`}>
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setChosenOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label={`${projectsFile.name} folder`}
           className="grid w-9 shrink-0 place-items-center text-muted hover:text-ink"
