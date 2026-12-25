@@ -22,7 +22,7 @@ const readmeSource = (): string =>
   [
     "---",
     `name: ${about.name}`,
-    `role: ${about.role} at ${about.company}`,
+    `role: ${about.role}`,
     `location: ${about.location}`,
     "---",
     "",

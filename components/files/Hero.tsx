@@ -13,7 +13,7 @@ export function Hero() {
           <FrontMatter
             fields={[
               { name: "name", value: about.name },
-              { name: "role", value: `${about.role} at ${about.company}` },
+              { name: "role", value: about.role },
               { name: "location", value: about.location },
             ]}
           />

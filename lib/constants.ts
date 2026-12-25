@@ -696,7 +696,7 @@ export const about = {
   role: "Software Engineer",
   company: "Snowflake",
   location: "Warsaw, Poland",
-  headline: "I'm a backend and infrastructure engineer. I work on the Platform Services team at Snowflake, and I co\u2011founded eloelo.ai.",
+  headline: "I'm a backend and infrastructure engineer. Currently I work at Snowflake, and I co\u2011founded eloelo.ai.",
   approach:
     "I like understanding systems end to end, so I keep one foot in frontend and DevOps too. I enjoy picking up new languages and would rather choose the right one for the job than default to a favorite.",
   outsideWork:
