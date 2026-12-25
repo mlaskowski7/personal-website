@@ -1,60 +1,58 @@
-import { BRANCHES, type Branch, type HistoryRow } from "@/lib/history";
+import type { BranchColor, GraphRow } from "@/lib/gitGraph";
 
-const BRANCH_COLORS: Record<Branch, string> = {
-  studies: "rgb(var(--orange))",
-  work: "rgb(var(--blue))",
-  "startup-founders-stars": "rgb(var(--purple))",
-  "eloelo.ai": "rgb(var(--green))",
-};
-
-const LANE = 16;
-const NODE_Y = 28;
+const LANE_WIDTH = 14;
+const ENTRY_NODE_Y = 28;
 const FORK_HEIGHT = 40;
+const MERGE_NODE_Y = 14;
+const MAIN_COLOR = "rgb(var(--muted))";
 
-const laneX = (branch: Branch): number => 10 + BRANCHES.indexOf(branch) * LANE;
+const laneX = (lane: number): number => 8 + lane * LANE_WIDTH;
+const colorOf = (color?: BranchColor): string => (color ? `rgb(var(--${color}))` : MAIN_COLOR);
 
-export const BRANCH_TEXT: Record<Branch, string> = {
-  studies: "text-orange",
-  work: "text-blue",
-  "startup-founders-stars": "text-purple",
-  "eloelo.ai": "text-green",
+const curve = (fromX: number, fromY: number, toX: number, toY: number): string => {
+  const middle = (fromY + toY) / 2;
+  return `M${fromX} ${fromY}C${fromX} ${middle} ${toX} ${middle} ${toX} ${toY}`;
 };
 
-export function GitGraph({ row }: { row: HistoryRow }) {
-  const x = laneX(row.branch);
-  const trunkX = laneX("studies");
-  const isFork = row.startsBranch && row.branch !== "studies";
+function Line({ x, color, top, bottom }: { x: number; color: string; top?: number; bottom?: number }) {
+  const span = bottom === undefined ? { top, bottom: 0 } : { top: 0, height: bottom };
+  return <span className="absolute w-0.5 -translate-x-1/2" style={{ left: x, backgroundColor: color, ...span }} />;
+}
+
+export function GitGraph({ row, isLast }: { row: GraphRow; isLast: boolean }) {
+  const { kind, branch, entry } = row;
+  const isMerge = kind === "merge";
+  const nodeY = isMerge ? MERGE_NODE_Y : ENTRY_NODE_Y;
+  const curveEnd = nodeY + FORK_HEIGHT;
+  const mainX = laneX(0);
+  const branchX = laneX(branch?.lane ?? 0);
+  const nodeX = isMerge ? mainX : branchX;
+  const nodeColor = isMerge ? MAIN_COLOR : colorOf(branch?.color);
   return (
     <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[4.5rem]">
-      {row.above.map((branch) => (
-        <span
-          key={branch}
-          className="absolute top-0 w-0.5 -translate-x-1/2"
-          style={{ left: laneX(branch), height: NODE_Y, backgroundColor: BRANCH_COLORS[branch] }}
-        />
+      <Line x={mainX} color={MAIN_COLOR} bottom={nodeY} />
+      {!isLast && <Line x={mainX} color={MAIN_COLOR} top={nodeY} />}
+      {row.above.map(({ id, lane, color }) => (
+        <Line key={id} x={laneX(lane)} color={colorOf(color)} bottom={nodeY} />
       ))}
-      {row.below.map((branch) => (
-        <span
-          key={branch}
-          className="absolute bottom-0 w-0.5 -translate-x-1/2"
-          style={{ left: laneX(branch), top: NODE_Y, backgroundColor: BRANCH_COLORS[branch] }}
-        />
+      {row.below.map(({ id, lane, color }) => (
+        <Line key={id} x={laneX(lane)} color={colorOf(color)} top={id === branch?.id ? curveEnd : nodeY} />
       ))}
-      <svg width="72" height={NODE_Y + FORK_HEIGHT + 2} className="absolute left-0 top-0 overflow-visible">
-        {isFork && (
+      <svg width="72" height={curveEnd} className="absolute left-0 top-0 overflow-visible">
+        {branch && (
           <path
-            d={`M${x} ${NODE_Y}C${x} ${NODE_Y + FORK_HEIGHT * 0.7} ${trunkX} ${NODE_Y + FORK_HEIGHT * 0.3} ${trunkX} ${NODE_Y + FORK_HEIGHT}`}
+            d={isMerge ? curve(mainX, nodeY, branchX, curveEnd) : curve(branchX, nodeY, mainX, curveEnd)}
             fill="none"
-            stroke={BRANCH_COLORS[row.branch]}
+            stroke={colorOf(branch.color)}
             strokeWidth="2"
           />
         )}
         <circle
-          cx={x}
-          cy={NODE_Y}
-          r="5.5"
-          fill={row.isCurrent ? BRANCH_COLORS[row.branch] : "rgb(var(--bg))"}
-          stroke={BRANCH_COLORS[row.branch]}
+          cx={nodeX}
+          cy={nodeY}
+          r={isMerge ? 3.5 : 5.5}
+          fill={entry.isCurrent || isMerge ? nodeColor : "rgb(var(--bg))"}
+          stroke={nodeColor}
           strokeWidth="2.5"
         />
       </svg>

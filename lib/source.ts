@@ -11,7 +11,7 @@ import {
   type Project,
 } from "./constants";
 import { findFile, type Language } from "./files";
-import { history } from "./history";
+import { historyWithCertificates } from "./history";
 import { skills } from "./skills";
 
 const quote = (text: string): string => JSON.stringify(text);
@@ -46,10 +46,10 @@ const readmeSource = (): string =>
   ].join("\n");
 
 const experienceSource = (): string =>
-  history
-    .map(({ hash, branch, isCurrent, organisation, dates, title, details }) =>
+  historyWithCertificates
+    .map(({ id, hash, isPeriod, organisation, dates, title, details }) =>
       [
-        `commit ${hash}${isCurrent ? ` (${branch})` : ""}`,
+        `commit ${hash}${isPeriod ? ` (${id})` : ""}`,
         `Author: ${about.name}`,
         `Company: ${organisation}`,
         `Date: ${dates}`,

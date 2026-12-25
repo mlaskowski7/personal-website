@@ -25,4 +25,4 @@ Node.js 24 is required, because Vercel builds with it.
 
 ## Update the content
 
-Edit `lib/constants.ts`. The home page, the git graph, the skill references, search, the Source views and the sitemap follow from it. A job with `current: true` shows as an open branch.
+Edit `lib/constants.ts`. The home page, the git graph, the skill references, search, the Source views and the sitemap follow from it. In the git graph, anything with a start and an end is a branch, and a single event is a commit on main. A job with `current: true` stays open.

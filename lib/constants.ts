@@ -66,6 +66,8 @@ export interface Certification {
   issuer: string;
   icon: string;
   year: string;
+  /** for a program that ran over several months */
+  period?: { date: string; startDate: string; endDate: string };
   /** skills from the stack list that this certificate backs up */
   backs?: string[];
   /** official description, from the issuer's certification page */
@@ -654,6 +656,7 @@ export const certifications: Certification[] = [
     issuer: "EPAM Systems",
     icon: "/icons/epam.png",
     year: "2024",
+    period: { date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
     description:
       "EPAM's internal .NET training program (Jun–Oct 2024) covering ASP.NET Web API, Microsoft SQL, Entity Framework, and building N-layer applications.",
     skills: ["ASP.NET Web API", "Microsoft SQL", "Entity Framework", "N-layer Architecture"],
@@ -713,6 +716,8 @@ export interface Activity {
   description: string;
   date: string;
   sortDate: string;
+  /** "YYYY-MM"; leave out for a single event */
+  endDate?: string;
   icon?: string;
   repoLink?: string;
   techUsed?: Tech[];
@@ -726,6 +731,7 @@ export const activities: Activity[] = [
       "Member of a student org focused on machine learning. We built projects together, including a RAG chat app over university study materials.",
     date: "Apr 2025 to Jun 2026",
     sortDate: "2025-04",
+    endDate: "2026-06",
     icon: "/icons/mlcollective.jpeg",
     techUsed: pick("Python", "FastAPI", "LangChain"),
   },
