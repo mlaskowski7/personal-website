@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/Icon";
 import { socials } from "@/lib/constants";
 import { findFile } from "@/lib/files";
+import { useDisplayedFile } from "@/lib/typingFile";
 
 const REPOSITORY = "https://github.com/mlaskowski7/personal-website";
 const CLOCK_INTERVAL_MS = 5000;
@@ -25,7 +26,7 @@ const subscribeToClock = (onTick: () => void): (() => void) => {
 const LINK = "flex h-full items-center gap-1.5 px-2 hover:bg-[white]/15 -outline-offset-2 focus-visible:outline-on-status";
 
 export function StatusBar() {
-  const file = findFile(usePathname());
+  const file = useDisplayedFile(findFile(usePathname()));
   const time = useSyncExternalStore(subscribeToClock, readTime, () => "");
   return (
     <footer className="sticky bottom-0 z-30 hidden h-status items-center justify-between bg-status px-2 text-xs leading-none text-on-status lg:flex">

@@ -2,12 +2,16 @@ import type { Language } from "./files";
 
 export interface SnippetLanguage {
   language: Language;
+  fileName: string;
+  icon: string;
   snippets: string[];
 }
 
 export const snippetLanguages: SnippetLanguage[] = [
   {
     language: "Go",
+    fileName: "typing_test.go",
+    icon: "go",
     snippets: [
       `func handler(ctx context.Context, event events.SQSEvent) error {
     for _, record := range event.Records {
@@ -32,6 +36,8 @@ export const snippetLanguages: SnippetLanguage[] = [
   },
   {
     language: "Python",
+    fileName: "typing_test.py",
+    icon: "python",
     snippets: [
       `@app.get("/events/{event_id}")
 async def read_event(event_id: int, db: Session):
@@ -51,6 +57,8 @@ print(slowest["service"])`,
   },
   {
     language: "TypeScript",
+    fileName: "typing.test.ts",
+    icon: "typescript",
     snippets: [
       `const groupBy = <T>(items: T[], key: (item: T) => string) =>
   items.reduce<Record<string, T[]>>((groups, item) => {
@@ -74,6 +82,8 @@ const matches = await response.json();`,
   },
   {
     language: "C#",
+    fileName: "TypingTest.cs",
+    icon: "csharp",
     snippets: [
       `public async Task<Order> Handle(GetOrder query)
 {
@@ -96,6 +106,8 @@ public void Adds_Item_To_Cart()
   },
   {
     language: "Java",
+    fileName: "TypingTest.java",
+    icon: "java",
     snippets: [
       `@GetMapping("/products/{id}")
 public Product findOne(@PathVariable long id) {
@@ -116,6 +128,8 @@ public Product findOne(@PathVariable long id) {
   },
   {
     language: "Rust",
+    fileName: "typing_test.rs",
+    icon: "rust",
     snippets: [
       `fn read_config(path: &str) -> Result<Config, Error> {
     let text = fs::read_to_string(path)?;
@@ -134,6 +148,8 @@ public Product findOne(@PathVariable long id) {
   },
   {
     language: "Terraform",
+    fileName: "typing_test.tf",
+    icon: "terraform",
     snippets: [
       `resource "aws_sqs_queue" "matches" {
   name                       = "matches"

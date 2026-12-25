@@ -6,7 +6,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Icon } from "@/components/Icon";
 import { findFile, type SiteFile } from "@/lib/files";
 import { closeTab, openTab, readServerTabs, readTabs, subscribeToTabs } from "@/lib/tabs";
-import { FileIcon } from "./FileIcon";
+import { FileLabel } from "./FileLabel";
 
 const isFile = (file: SiteFile | undefined): file is SiteFile => file !== undefined;
 
@@ -45,12 +45,11 @@ export function EditorTabs() {
               }`}
             >
               <Link href={file.path} aria-current={isActive ? "page" : undefined} className="flex h-full items-center gap-2 pl-4 pr-2 -outline-offset-2">
-                <FileIcon icon={file.icon} />
-                {file.name}
+                <FileLabel file={file} />
               </Link>
               <button
                 type="button"
-                aria-label={`Close ${file.name}`}
+                aria-label={`Close ${file.title}`}
                 disabled={!canClose}
                 onClick={() => close(file.path)}
                 className="mr-2 grid size-6 place-items-center rounded hover:bg-raised disabled:invisible"

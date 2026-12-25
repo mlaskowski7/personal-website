@@ -16,7 +16,7 @@ import {
   typingTestFile,
   type SiteFile,
 } from "@/lib/files";
-import { FileIcon } from "./FileIcon";
+import { FileLabel } from "./FileLabel";
 
 const ROW = "flex min-h-11 items-center gap-2 pr-3 text-sm lg:min-h-7";
 const FILES_BEFORE_PROJECTS = [readmeFile, experienceFile, skillsFile];
@@ -34,8 +34,7 @@ function FileRow({ file, isNested = false }: { file: SiteFile; isNested?: boolea
           isActive ? "bg-raised text-ink shadow-[inset_2px_0_rgb(var(--blue))]" : "text-muted hover:bg-raised/60 hover:text-ink"
         }`}
       >
-        <FileIcon icon={file.icon} />
-        <span className="truncate">{file.name}</span>
+        <FileLabel file={file} />
       </Link>
     </li>
   );

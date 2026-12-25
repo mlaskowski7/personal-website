@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { findFile } from "@/lib/files";
 import { sourceFor } from "@/lib/source";
-import { FileIcon } from "./FileIcon";
+import { FileLabel } from "./FileLabel";
 import { ViewSwitcher } from "./ViewSwitcher";
 
 interface FileViewProps {
@@ -16,7 +16,6 @@ export function FileView({ path, children }: FileViewProps) {
   const isProject = path.startsWith("/projects/");
   const breadcrumbs = (
     <div className="flex min-w-0 items-center gap-2 text-sm text-muted">
-      <FileIcon icon={file.icon} />
       <Link href="/" className="hidden hover:text-ink hover:underline sm:block">mateusz-laskowski</Link>
       <span aria-hidden="true" className="hidden sm:block">/</span>
       {isProject && (
@@ -27,7 +26,9 @@ export function FileView({ path, children }: FileViewProps) {
           <span aria-hidden="true" className="hidden sm:block">/</span>
         </>
       )}
-      <span className="truncate text-ink">{file.name}</span>
+      <span className="flex min-w-0 items-center gap-2 text-ink">
+        <FileLabel file={file} />
+      </span>
     </div>
   );
   return (

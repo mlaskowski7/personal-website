@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import type { CodeScene } from "@/components/scene/codeScene";
 import { FlightScene } from "@/components/scene/FlightScene";
 import { readBest, saveBest } from "@/lib/bestScores";
-import { snippetLanguages, type SnippetLanguage } from "@/lib/snippets";
+import { snippetLanguages } from "@/lib/snippets";
 import {
   accuracy,
   charactersFor,
@@ -16,6 +16,7 @@ import {
   wordsPerMinute,
   type Duration,
 } from "@/lib/typing";
+import { selectSnippetLanguage, useSnippetLanguage } from "@/lib/typingFile";
 import { SnippetView } from "./SnippetView";
 import { TypingResult } from "./TypingResult";
 
@@ -27,7 +28,7 @@ const optionStyle = (isSelected: boolean): string =>
   `${OPTION} ${isSelected ? "bg-action font-semibold text-on-action" : "text-muted hover:bg-raised hover:text-ink"}`;
 
 export function TypingTest() {
-  const [choice, setChoice] = useState<SnippetLanguage>(snippetLanguages[0]);
+  const choice = useSnippetLanguage();
   const [duration, setDuration] = useState<Duration>(30);
   const [state, dispatch] = useReducer(typingReducer, 0, startState);
   const [elapsed, setElapsed] = useState(0);
@@ -136,7 +137,7 @@ export function TypingTest() {
                 aria-pressed={option === choice}
                 className={optionStyle(option === choice)}
                 onClick={() => {
-                  setChoice(option);
+                  selectSnippetLanguage(option);
                   restart();
                 }}
               >
