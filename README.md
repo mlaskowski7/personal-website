@@ -20,7 +20,7 @@ Node.js 24 is required, because Vercel builds with it.
 | `lib/source.ts` | The code shown in the Source view of each file |
 | `lib/snippets.ts` | The code used by the typing test |
 | `components/editor` | The explorer: tabs, side panel, search, status bar |
-| `components/scene` | The three.js landscape |
+| `components/scene` | The three.js rocket and code planet |
 | `design/DESIGN.md` | Design decisions |
 
 ## Update the content

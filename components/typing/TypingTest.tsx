@@ -95,8 +95,10 @@ export function TypingTest() {
     if (state.status === "ready") startedAtRef.current = performance.now();
     if (value.length > state.typed.length) {
       const expected = characters[value.length - 1];
-      if (expected?.value === value.at(-1)) sceneRef.current?.type(expected.kind);
-      else sceneRef.current?.stumble();
+      const typed = value.at(-1) ?? "";
+      if (expected?.value === typed) sceneRef.current?.type(typed, expected.kind);
+      else sceneRef.current?.stumble(typed);
+      if (value.length >= characters.length) sceneRef.current?.roll();
     }
     dispatch({ type: "input", value, characters });
   };
