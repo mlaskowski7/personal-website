@@ -178,7 +178,6 @@
     background: linear-gradient(90deg, rgb(var(--bg)) 58%, rgb(var(--bg) / 0) 76%);
   }
 
-  .commit[data-linked] .commit-body,
   .skill-line[data-linked] {
     background-color: rgb(var(--blue) / 0.12);
   }

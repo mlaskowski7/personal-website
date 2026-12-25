@@ -11,8 +11,7 @@ export interface HistoryEntry {
   endDate?: string;
   /** periods are branches, single moments are commits on main */
   isPeriod: boolean;
-  track: "work" | "study";
-  /** short name for the graph */
+  /** short name for the git tree */
   label: string;
   icon?: string;
   isCurrent: boolean;
@@ -39,7 +38,6 @@ const jobEntries: HistoryEntry[] = experienceData.map((job) => ({
   startDate: job.startDate,
   endDate: job.endDate,
   isPeriod: true,
-  track: "work",
   label: job.company_name,
   isCurrent: Boolean(job.current),
   icon: job.icon,
@@ -58,8 +56,7 @@ const activityEntries: HistoryEntry[] = activities.map((activity) => ({
   startDate: activity.sortDate,
   endDate: activity.endDate,
   isPeriod: Boolean(activity.endDate),
-  track: "study",
-  label: activity.shortName ?? activity.title,
+  label: activity.title,
   isCurrent: false,
   icon: activity.icon,
   link: activity.repoLink ? { label: "View code on GitHub", href: activity.repoLink } : undefined,
@@ -78,7 +75,6 @@ const studyEntries: HistoryEntry[] = educationData.map((study) => ({
   startDate: study.startDate,
   endDate: study.endDate,
   isPeriod: true,
-  track: "study",
   label: study.shortName,
   isCurrent: study.endDate >= thisMonth,
   icon: study.icon,
@@ -97,12 +93,11 @@ const certificateEntries: HistoryEntry[] = certifications.map((certificate) => (
   startDate: certificate.period?.startDate ?? `${certificate.year}-${LAST_MONTH}`,
   endDate: certificate.period?.endDate,
   isPeriod: Boolean(certificate.period),
-  track: "study",
   label: certificate.period?.label ?? certificate.name,
   isCurrent: false,
   icon: certificate.icon,
   link: certificate.verifyLink ? { label: "View certificate", href: certificate.verifyLink } : undefined,
-  details: certificate.period ? [certificate.description] : [],
+  details: [certificate.description],
   techs: [],
 }));
 

@@ -658,7 +658,7 @@ export const certifications: Certification[] = [
     issuer: "EPAM Systems",
     icon: "/icons/epam.png",
     year: "2024",
-    period: { label: ".NET", date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
+    period: { label: ".NET Development Program", date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
     description:
       "EPAM's internal .NET training program (Jun–Oct 2024) covering ASP.NET Web API, Microsoft SQL, Entity Framework, and building N-layer applications.",
     skills: ["ASP.NET Web API", "Microsoft SQL", "Entity Framework", "N-layer Architecture"],
@@ -718,7 +718,6 @@ export interface Activity {
   description: string;
   date: string;
   sortDate: string;
-  shortName?: string;
   /** "YYYY-MM"; leave out for a single event */
   endDate?: string;
   icon?: string;
@@ -729,7 +728,6 @@ export interface Activity {
 export const activities: Activity[] = [
   {
     title: "Machine Learning Collective",
-    shortName: "ML Collective",
     context: "PJATK",
     description:
       "Member of a student org focused on machine learning. We built projects together, including a RAG chat app over university study materials.",
