@@ -244,7 +244,7 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isCentered: boolean):
   trail.frustumCulled = false;
   scene.add(trail);
   const particles: (Particle | undefined)[] = Array.from({ length: TRAIL_LENGTH });
-  const trailFade = isCentered ? 0.55 : 0.85;
+  const trailFade = isCentered ? 0.55 : 1.6;
   let nextParticle = 0;
 
   const colors = new Map<ColorName, THREE.Color>();
