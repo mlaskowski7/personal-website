@@ -8,7 +8,7 @@ The site is a code explorer, as it always was. Each page is a file, and each fil
 | --- | --- |
 | Boot screen and typing animations before the content | Content is in the page HTML and shows at once |
 | One address for everything | A page for each file, with working back button and links |
-| Jobs hidden in the source control panel | `experience.log`, a git graph where every period is a branch and every single event is a commit on main |
+| Jobs hidden in the source control panel | `experience.log`, a labelled git graph on a time axis, where every period is a branch and every single event is a commit on main, above a plain list |
 | Skills as a list of badges | Each skill links to the jobs, projects and certificates that use it |
 | Desktop layout squeezed onto phones | Bottom navigation and a file drawer on phones |
 | No search | Ctrl K or Command K searches files, jobs, skills and certificates |

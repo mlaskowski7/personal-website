@@ -2,7 +2,6 @@ import { activities, certifications, educationData, experienceData, type Tech } 
 import { entryId } from "./skills";
 
 export interface HistoryEntry {
-  /** also the name of the branch when the entry is a period */
   id: string;
   hash: string;
   title: string;
@@ -12,6 +11,9 @@ export interface HistoryEntry {
   endDate?: string;
   /** periods are branches, single moments are commits on main */
   isPeriod: boolean;
+  track: "work" | "study";
+  /** short name for the graph */
+  label: string;
   icon?: string;
   isCurrent: boolean;
   location?: string;
@@ -37,6 +39,8 @@ const jobEntries: HistoryEntry[] = experienceData.map((job) => ({
   startDate: job.startDate,
   endDate: job.endDate,
   isPeriod: true,
+  track: "work",
+  label: job.company_name,
   isCurrent: Boolean(job.current),
   icon: job.icon,
   location: job.location,
@@ -54,6 +58,8 @@ const activityEntries: HistoryEntry[] = activities.map((activity) => ({
   startDate: activity.sortDate,
   endDate: activity.endDate,
   isPeriod: Boolean(activity.endDate),
+  track: "study",
+  label: activity.shortName ?? activity.title,
   isCurrent: false,
   icon: activity.icon,
   link: activity.repoLink ? { label: "View code on GitHub", href: activity.repoLink } : undefined,
@@ -72,6 +78,8 @@ const studyEntries: HistoryEntry[] = educationData.map((study) => ({
   startDate: study.startDate,
   endDate: study.endDate,
   isPeriod: true,
+  track: "study",
+  label: study.shortName,
   isCurrent: study.endDate >= thisMonth,
   icon: study.icon,
   details: study.detail ? [study.detail] : [],
@@ -89,10 +97,12 @@ const certificateEntries: HistoryEntry[] = certifications.map((certificate) => (
   startDate: certificate.period?.startDate ?? `${certificate.year}-${LAST_MONTH}`,
   endDate: certificate.period?.endDate,
   isPeriod: Boolean(certificate.period),
+  track: "study",
+  label: certificate.period?.label ?? certificate.name,
   isCurrent: false,
   icon: certificate.icon,
   link: certificate.verifyLink ? { label: "View certificate", href: certificate.verifyLink } : undefined,
-  details: [],
+  details: certificate.period ? [certificate.description] : [],
   techs: [],
 }));
 

@@ -53,6 +53,7 @@ export interface Experience {
 export interface Education {
   degree: string;
   school: string;
+  shortName: string;
   icon: string;
   date: string;
   startDate: string;
@@ -67,7 +68,7 @@ export interface Certification {
   icon: string;
   year: string;
   /** for a program that ran over several months */
-  period?: { date: string; startDate: string; endDate: string };
+  period?: { label: string; date: string; startDate: string; endDate: string };
   /** skills from the stack list that this certificate backs up */
   backs?: string[];
   /** official description, from the issuer's certification page */
@@ -530,6 +531,7 @@ export const educationData: Education[] = [
   {
     degree: "Bachelor of Engineering, Computer Science",
     school: "Polish-Japanese Academy of Information Technology",
+    shortName: "PJATK",
     icon: "/icons/pjatk.png",
     date: "Oct 2023 to Feb 2027 (expected)",
     startDate: "2023-10",
@@ -656,7 +658,7 @@ export const certifications: Certification[] = [
     issuer: "EPAM Systems",
     icon: "/icons/epam.png",
     year: "2024",
-    period: { date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
+    period: { label: ".NET", date: "Jun 2024 to Oct 2024", startDate: "2024-06", endDate: "2024-10" },
     description:
       "EPAM's internal .NET training program (Jun–Oct 2024) covering ASP.NET Web API, Microsoft SQL, Entity Framework, and building N-layer applications.",
     skills: ["ASP.NET Web API", "Microsoft SQL", "Entity Framework", "N-layer Architecture"],
@@ -716,6 +718,7 @@ export interface Activity {
   description: string;
   date: string;
   sortDate: string;
+  shortName?: string;
   /** "YYYY-MM"; leave out for a single event */
   endDate?: string;
   icon?: string;
@@ -726,6 +729,7 @@ export interface Activity {
 export const activities: Activity[] = [
   {
     title: "Machine Learning Collective",
+    shortName: "ML Collective",
     context: "PJATK",
     description:
       "Member of a student org focused on machine learning. We built projects together, including a RAG chat app over university study materials.",

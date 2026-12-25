@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { LineNumbers } from "@/components/editor/LineNumbers";
 import { FlightScene } from "@/components/scene/FlightScene";
 import { about, emailAddress, resumePath } from "@/lib/constants";
@@ -32,7 +33,8 @@ export function Hero() {
         <div aria-hidden="true" className="scene-fade pointer-events-none absolute inset-0 hidden lg:block" />
       </div>
       <Link href="/typing-test" className="button button-secondary absolute bottom-4 left-5 z-20 sm:left-20 lg:left-auto lg:right-20">
-        Fly it in the typing test
+        <Icon name="play" className="size-5 fill-current text-green" />
+        Play<span className="sr-only"> the typing test</span>
       </Link>
     </section>
   );
