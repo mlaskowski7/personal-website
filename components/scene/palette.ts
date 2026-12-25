@@ -5,10 +5,9 @@ export interface ScenePalette {
   ground: string;
   sky: string;
   hull: string;
-  accent: string;
-  trim: string;
-  screen: string;
-  screenText: string;
+  wing: string;
+  canopy: string;
+  glow: string;
   tokens: Record<TokenKind, string>;
   mistake: string;
 }
@@ -17,11 +16,10 @@ export const PALETTES: Record<Theme, ScenePalette> = {
   light: {
     ground: "#e4e8f4",
     sky: "#fafafc",
-    hull: "#ffffff",
-    accent: "#2563eb",
-    trim: "#8250df",
-    screen: "#1a1b26",
-    screenText: "#9ece6a",
+    hull: "#39436b",
+    wing: "#2a3154",
+    canopy: "#38bdf8",
+    glow: "#2f7bff",
     mistake: "#d92d3a",
     tokens: {
       plain: "#4a5270",
@@ -39,11 +37,10 @@ export const PALETTES: Record<Theme, ScenePalette> = {
   dark: {
     ground: "#1d2036",
     sky: "#1a1b26",
-    hull: "#dfe5ff",
-    accent: "#5f8bff",
-    trim: "#bb9af7",
-    screen: "#10111a",
-    screenText: "#9ece6a",
+    hull: "#6d79ad",
+    wing: "#4a5486",
+    canopy: "#7dcfff",
+    glow: "#73daff",
     mistake: "#ff6b86",
     tokens: {
       plain: "#c0caf5",

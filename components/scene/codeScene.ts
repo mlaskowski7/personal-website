@@ -3,8 +3,9 @@ import type { TokenKind } from "@/lib/highlight";
 import { readTheme } from "@/lib/theme";
 import { createCodeTexture, monoFont } from "./codeTexture";
 import { createExhaust } from "./exhaust";
+import { createLightTrail } from "./lightTrail";
 import { PALETTES, type ScenePalette } from "./palette";
-import { createRocket } from "./rocket";
+import { createShip } from "./ship";
 
 const RADIUS = 46;
 const NEAR_EDGE = 16;
@@ -19,6 +20,7 @@ const TOP_SPIN = 0.34;
 const MAX_STEP_SECONDS = 0.05;
 const ROLL_SECONDS = 0.9;
 const IDLE_ROLL_EVERY = 11;
+const TRAIL_FLOW = 14;
 const STAR_COUNT = 150;
 const IDLE_CHARACTERS: [string, TokenKind][] = [
   ["{", "plain"], ["}", "plain"], ["(", "plain"], [")", "plain"], [";", "comment"], ["=", "plain"],
@@ -121,11 +123,13 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
   stars.position.y = -RADIUS;
   scene.add(stars);
 
-  const rocket = createRocket();
+  const ship = createShip();
   const rig = new THREE.Group();
-  rig.add(rocket.group);
+  rig.add(ship.group);
   if (!isGame && !isSmallScreen) rig.scale.setScalar(1.25);
   scene.add(rig);
+  const trails = ship.engines.map((engine) => ({ engine, trail: createLightTrail(isGame ? 0.9 : 0.42, 0.26) }));
+  trails.forEach(({ trail }) => scene.add(trail.mesh));
   const exhaust = createExhaust();
   scene.add(exhaust.group);
 
@@ -148,10 +152,11 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
   };
   const restingY = isGame ? 5 : 7.6;
   const engine = new THREE.Vector3();
+  const trailHead = new THREE.Vector3();
   const spread = (amount: number): number => (Math.random() - 0.5) * amount;
 
   const emitExhaust = (character: string, color: string, size: number) => {
-    rocket.group.localToWorld(engine.set(-2.9, 0, 0));
+    ship.group.localToWorld(engine.set(-2.9, 0, 0));
     exhaust.emit({
       character,
       color,
@@ -181,9 +186,13 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
     const climb = goalY - rig.position.y;
     rig.position.x += (goalX - rig.position.x) * ease;
     rig.position.y += climb * ease + Math.sin(elapsed * 40) * shake * 0.06;
-    rig.rotation.set(0, -0.34 + steerX * 0.08, 0.1 + climb * 0.1 + Math.sin(elapsed * 34) * shake * 0.16);
-    rocket.group.rotation.x = 0.12 + Math.sin(elapsed * 0.8) * 0.12 + smoothStep(rollProgress) * Math.PI * 2;
-    rocket.animate(elapsed, speed);
+    rig.rotation.set(0.62 - climb * 0.1, 0.3 - steerX * 0.12, 0.12 + climb * 0.1 + Math.sin(elapsed * 34) * shake * 0.16);
+    ship.group.rotation.x = Math.sin(elapsed * 0.8) * 0.16 + smoothStep(rollProgress) * Math.PI * 2;
+    ship.animate(elapsed, speed);
+    rig.updateMatrixWorld(true);
+    trails.forEach(({ engine: outlet, trail }) => {
+      trail.update(ship.group.localToWorld(trailHead.copy(outlet)), TRAIL_FLOW * (1 + speed * 0.7), step);
+    });
 
     camera.fov = 38 + speed * 4;
     camera.updateProjectionMatrix();
@@ -230,7 +239,8 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
     planetMaterial.emissiveIntensity = isDark ? 0.75 : 0.12;
     ambient.intensity = isDark ? 1.1 : 1.5;
     sun.intensity = isDark ? 1.7 : 1.5;
-    rocket.applyPalette(palette);
+    ship.applyPalette(palette);
+    trails.forEach(({ trail }) => trail.setColor(palette.glow));
     if (stars.material instanceof THREE.PointsMaterial) stars.material.color.set(palette.tokens.comment);
     if (!frame) render();
   };
@@ -281,7 +291,7 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
           character: character.trim() || "!",
           color: palette.mistake,
           size: 0.95,
-          from: rocket.group.localToWorld(engine.set(-1.6, 0, 0)),
+          from: ship.group.localToWorld(engine.set(-1.6, 0, 0)),
           velocity: new THREE.Vector3(-4 + spread(5), spread(9), spread(5)),
           lifetime: 1,
         });
@@ -299,7 +309,8 @@ export const createCodeScene = (canvas: HTMLCanvasElement, isGame: boolean): Cod
       if (stars.material instanceof THREE.Material) stars.material.dispose();
       planetMaterial.dispose();
       code.texture.dispose();
-      rocket.dispose();
+      ship.dispose();
+      trails.forEach(({ trail }) => trail.dispose());
       exhaust.dispose();
       renderer.dispose();
     },

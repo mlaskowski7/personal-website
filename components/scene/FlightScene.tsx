@@ -6,7 +6,7 @@ import { subscribeToTheme } from "@/lib/theme";
 import type { CodeScene } from "./codeScene";
 
 interface FlightSceneProps {
-  /** lets the typing test drive the rocket; without it the pointer steers */
+  /** lets the typing test drive the ship; without it the pointer steers */
   onSceneChange?: (scene: CodeScene | null) => void;
 }
 

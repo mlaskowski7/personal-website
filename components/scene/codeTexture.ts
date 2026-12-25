@@ -94,22 +94,19 @@ export const createGlyphs = () => {
   return { get, dispose: () => textures.forEach((texture) => texture.dispose()) };
 };
 
-export const createScreenTexture = () => {
+/** White text on a transparent background, so a material can tint it. */
+export const createDecalTexture = (text: string): THREE.CanvasTexture => {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 128;
   const context = contextOf(canvas);
+  context.font = monoFont(112);
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillStyle = "white";
+  context.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  const draw = (palette: ScenePalette, hasCursor: boolean) => {
-    context.fillStyle = palette.screen;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.font = monoFont(92);
-    context.textBaseline = "middle";
-    context.fillStyle = palette.screenText;
-    context.fillText(">", 62, 68);
-    if (hasCursor) context.fillRect(130, 90, 56, 12);
-    texture.needsUpdate = true;
-  };
-  return { texture, draw };
+  texture.anisotropy = 8;
+  return texture;
 };

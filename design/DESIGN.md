@@ -28,7 +28,7 @@ The site is a code explorer, as it always was. Each page is a file, and each fil
 
 ## The typing test
 
-A rocket flies over a rolling planet with real highlighted code printed on it. The rocket has a shell prompt on its side, and its exhaust is made of characters. The rolling planet is inspired by The Aviator by EPIC Agency. In the typing test, speed drives the rocket, each correct key leaves the engine as that character, a mistake throws red characters and shakes the rocket, and a finished snippet earns a barrel roll. The file name follows the chosen language.
+A dark, angular starfighter with glowing edges flies over a rolling planet with real highlighted code printed on it. It leaves two light trails and an exhaust made of characters. The rolling planet is inspired by The Aviator by EPIC Agency. In the typing test, speed drives the ship, each correct key leaves the engine as that character, a mistake throws red characters and shakes the ship, and a finished snippet earns a barrel roll that twists the trails into a spiral. The file name follows the chosen language.
 
 - The clock starts with the first key. Indentation fills itself in.
 - Best scores stay in the browser, per language and duration.

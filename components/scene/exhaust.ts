@@ -22,7 +22,7 @@ export interface Emission {
   lifetime: number;
 }
 
-/** Characters that leave the engine and fade out behind the rocket. */
+/** Characters that leave the engine and fade out behind the ship. */
 export const createExhaust = () => {
   const glyphs = createGlyphs();
   const group = new THREE.Group();
