@@ -36,13 +36,13 @@ const readmeSource = (): string =>
     "",
     ...experienceData.map((job) => `- **${job.company_name}**, ${job.title}, ${job.date}`),
     "",
-    "## Projects",
-    "",
-    ...projects.map((project) => `- [${project.title}](${project.repoLink}): ${project.tagline}`),
-    "",
     "## Outside work",
     "",
     about.outsideWork,
+    "",
+    "## Projects",
+    "",
+    ...projects.map((project) => `- [${project.title}](${project.repoLink}): ${project.tagline}`),
   ].join("\n");
 
 const experienceSource = (): string =>

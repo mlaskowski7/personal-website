@@ -113,13 +113,6 @@ export default function HomePage() {
         <div className="page space-y-14">
           <LineNumbers start={23} />
           <RecentJobs />
-          <section aria-labelledby="projects">
-            <h2 id="projects" className="subheading mb-7">Projects</h2>
-            <ProjectList projects={projects.filter(({ slug }) => FEATURED_PROJECTS.includes(slug))} headingLevel="h3" />
-            <Link href="/projects" className="text-action inline-flex min-h-7 max-sm:min-h-11 items-center">
-              Browse all {projects.length} projects
-            </Link>
-          </section>
           <SkillSummary />
           <CertificateSummary />
           <section aria-labelledby="about">
@@ -128,6 +121,13 @@ export default function HomePage() {
               <p>{about.approach}</p>
               <p>{about.outsideWork}</p>
             </div>
+          </section>
+          <section aria-labelledby="projects">
+            <h2 id="projects" className="subheading mb-7">Projects</h2>
+            <ProjectList projects={projects.filter(({ slug }) => FEATURED_PROJECTS.includes(slug))} headingLevel="h3" />
+            <Link href="/projects" className="text-action inline-flex min-h-7 max-sm:min-h-11 items-center">
+              Browse all {projects.length} projects
+            </Link>
           </section>
           <section aria-labelledby="contact">
             <h2 id="contact" className="subheading mb-7">Contact</h2>
