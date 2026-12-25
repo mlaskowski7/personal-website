@@ -2,45 +2,48 @@
 
 ## Idea
 
-The site is a water polo pool. Mateusz played for about 10 years, so the first screen is a goal on open water with the Warsaw skyline behind it, and visitors can take shots. The sea turns into the pool below, where each job is a swim lane on a shared time axis. The page ends on a close-up of the ball.
+The site is a code explorer, as it always was. Each page is a file, and each file has a real address. The redesign keeps that identity and removes what made it slow to use.
 
-The Aviator (EPIC Agency) inspired the rolling sea, the day and night moods, and a toy scene that plays at once. The scene, the ball and the keeper are original.
+| Before | Now |
+| --- | --- |
+| Boot screen and typing animations before the content | Content is in the page HTML and shows at once |
+| One address for everything | A page for each file, with working back button and links |
+| Jobs hidden in the source control panel | `experience.log`, a git graph where parallel jobs are parallel branches |
+| Skills as a list of badges | Each skill links to the jobs, projects and certificates that use it |
+| Desktop layout squeezed onto phones | Bottom navigation and a file drawer on phones |
+| No search | Ctrl K or Command K searches files, jobs, skills and certificates |
 
 ## Who it is for
 
-1. Recruiters and hiring managers check the current role, the history and the resume.
-2. Engineers check whether a skill has work behind it.
+1. Recruiters check the current role, the history and the resume. The home page answers all of it in one scroll, without using the explorer.
+2. Engineers check whether a skill has work behind it, and look at the code.
 3. Collaborators find the email address.
 
-Every fact is in the page HTML. Nothing waits for the game, an intro or an animation.
+## The code theme
 
-## Directions considered
+- The file tree, tabs and activity bar keep their places from the first version, with the explorer on the right.
+- Each file opens in Preview. Source shows the same data as code, in the language of that project.
+- Text sits on a 28 px line grid, so the line numbers match the lines.
+- The explorer is navigation, not a costume. Every control works.
 
-| Direction | Why it was not chosen |
-| --- | --- |
-| Refined code editor | It keeps the costume that hides the content behind tabs and typing. |
-| Poster of type on one color | It reads fast but has nothing to play with, which the reference asks for. |
-| Water polo pool | Chosen. It belongs to this person only, and lanes explain overlapping jobs. |
+## The typing test
+
+The landscape is code laid around a cylinder, and the plane is a shell prompt with a cursor as its tail. The rolling cylinder is inspired by The Aviator by EPIC Agency. In `typing_test.go`, typing speed drives the plane, each correct key adds a token to its trail, and a mistake shakes it.
+
+- The clock starts with the first key. Indentation fills itself in.
+- Best scores stay in the browser, per language and duration.
+- The scene has a pause button, stops off screen and starts paused under reduced motion.
 
 ## Color
 
-Tokens are at the top of `app/globals.css`, in OKLCH, with a separate dark palette.
+Tokens are at the top of `app/globals.css`. They are the original light palette and the original Tokyo Night style dark palette, with contrast raised where text did not reach 4.5 to 1.
 
-- Pool blue fills the header, the hero and the experience section.
-- Ball yellow marks the main action, a current job or the selected skill. It is never decoration.
-- Neutrals are tinted toward the pool hue.
+Syntax colors carry meaning: green for jobs and strings, blue for links and projects, orange for certificates, cyan for keys.
 
 ## Type
 
-Sofia Sans for text and Sofia Sans Extra Condensed for headings. It is one family in two widths, it covers Polish, and the condensed width reads like a tournament poster.
+JetBrains Mono for everything, as before. Lines of prose stay under about 80 characters.
 
 ## Motion
 
-- The ball drops into the water once on load. That is the one authored moment.
-- Lanes open in 260 ms. Buttons press in 160 ms. Sections do not animate on scroll.
-- The scene stops off screen, has a pause button and starts paused when the visitor asks for reduced motion.
-- Without WebGL or JavaScript, the hero is a CSS sky and all content stays readable.
-
-## Updating content
-
-All content is in `lib/constants.ts`. A job without an `endDate` counts as current. The time axis, the skill finder and the sitemap follow from that file.
+Dialogs appear in 160 ms and buttons press in 120 ms. Nothing animates on scroll. Reduced motion turns all of it off.

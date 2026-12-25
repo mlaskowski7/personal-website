@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { projects, siteUrl } from "@/lib/constants";
+import { siteUrl } from "@/lib/constants";
+import { siteFiles } from "@/lib/files";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl }, ...projects.map(({ slug }) => ({ url: `${siteUrl}/projects/${slug}` }))];
+  return siteFiles.map(({ path }) => ({ url: new URL(path, siteUrl).toString() }));
 }

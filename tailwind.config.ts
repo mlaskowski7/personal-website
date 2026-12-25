@@ -1,31 +1,36 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string): string => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: ["selector", '[data-theme="dark"]'],
   content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        deck: "var(--deck)",
-        raised: "var(--raised)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        line: "var(--line)",
-        control: "var(--control)",
-        link: "var(--link)",
-        pool: "var(--pool)",
-        "on-pool": "var(--on-pool)",
-        "on-pool-muted": "var(--on-pool-muted)",
-        "pool-line": "var(--pool-line)",
-        ball: "var(--ball)",
-        "ball-press": "var(--ball-press)",
-        "on-ball": "var(--on-ball)",
+        editor: token("bg"),
+        panel: token("bg2"),
+        raised: token("bg3"),
+        line: token("border"),
+        control: token("control"),
+        ink: token("fg"),
+        muted: token("muted"),
+        blue: token("blue"),
+        purple: token("purple"),
+        green: token("green"),
+        orange: token("orange"),
+        red: token("red"),
+        yellow: token("yellow"),
+        cyan: token("cyan"),
+        action: token("action"),
+        "on-action": token("on-action"),
+        status: token("status"),
+        "on-status": token("on-status"),
       },
       fontFamily: {
-        sans: ["var(--font-text)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      maxWidth: { page: "76rem" },
+      spacing: { title: "3rem", tabs: "2.5rem", crumbs: "2.5rem", status: "1.75rem" },
     },
   },
   plugins: [],

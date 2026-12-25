@@ -144,7 +144,7 @@ const EXTRA_ICONS: Record<string, string> = {
   NumPy: `${I}numpy.svg`,
   "Scikit-learn": `${I}scikitlearn.svg`,
   OpenCV: `${I}opencv.svg`,
-  // AWS Lambda / API Gateway / SQS / S3 reuse the generic AWS logo — none
+  // AWS Lambda / API Gateway / SQS / S3 reuse the generic AWS logo, because none
   // of these render as standalone badges yet (job diffs only use tech names
   // as highlight keywords), so a dedicated per-service icon isn't worth it
   // except where already fetched below
@@ -595,7 +595,7 @@ export const certifications: Certification[] = [
     icon: "/icons/cert-terraform.svg",
     year: "2025",
     description:
-      "Validates foundational Terraform knowledge and skills — infrastructure as code, the core workflow, state management, modules, and HCP Terraform.",
+      "Validates foundational Terraform knowledge and skills: infrastructure as code, the core workflow, state management, modules, and HCP Terraform.",
     skills: [
       "Infrastructure as Code",
       "Terraform Workflow",
@@ -622,7 +622,7 @@ export const certifications: Certification[] = [
     icon: "/icons/cert-gcp.svg",
     year: "2024",
     description:
-      "Validates the ability to deploy, monitor, and maintain projects on Google Cloud — setting up cloud environments, planning solutions, and configuring access and security.",
+      "Validates the ability to deploy, monitor, and maintain projects on Google Cloud, including setting up cloud environments, planning solutions, and configuring access and security.",
     skills: [
       "Cloud Solution Setup",
       "Deployment & Scaling",
@@ -693,8 +693,12 @@ export const certifications: Certification[] = [
 
 export const about = {
   name: "Mateusz Laskowski",
-  headline: "Backend and infrastructure engineer in Warsaw.",
-  now: "I\u00a0work at Snowflake and co\u2011founded eloelo.ai.",
+  role: "Software Engineer",
+  company: "Snowflake",
+  location: "Warsaw, Poland",
+  headline: "I'm a backend and infrastructure engineer. I work on the Platform Services team at Snowflake, and I co\u2011founded eloelo.ai.",
+  approach:
+    "I like understanding systems end to end, so I keep one foot in frontend and DevOps too. I enjoy picking up new languages and would rather choose the right one for the job than default to a favorite.",
   outsideWork:
     "I played water polo professionally for about 10 years. These days I write Go and tinker with machine learning in my free time.",
   spokenLanguages: [

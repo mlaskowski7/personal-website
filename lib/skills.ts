@@ -25,7 +25,7 @@ export interface Skill extends Tech {
 const uses = (techs: Tech[] | undefined, name: string): boolean =>
   techs?.some((tech) => tech.name === name) ?? false;
 
-export const laneId = (company: string): string => `lane-${slugify(company)}`;
+export const entryId = (name: string): string => slugify(name);
 
 const toSkill = (tech: Tech): Skill => ({
   ...tech,
@@ -35,7 +35,7 @@ const toSkill = (tech: Tech): Skill => ({
     .map((job) => ({
       label: job.company_name,
       detail: job.date,
-      href: `#${laneId(job.company_name)}`,
+      href: `/experience#${entryId(job.company_name)}`,
     })),
   projects: [
     ...projects
@@ -59,7 +59,7 @@ const toSkill = (tech: Tech): Skill => ({
     .map((certificate) => ({
       label: certificate.name,
       detail: certificate.year,
-      href: certificate.verifyLink ?? "#certificates",
+      href: certificate.verifyLink ?? "/certificates",
       external: true,
     })),
 });
